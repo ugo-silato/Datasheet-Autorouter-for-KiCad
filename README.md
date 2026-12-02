@@ -3,7 +3,7 @@
 An autorouter plugin for **KiCad 10** that routes the board following the
 **layout rules written in the component datasheets**, not just geometry.
 
-[![Buy me a Transistor](datasheet_autorouter/help/donate_small.png)](https://ko-fi.com/ugosilato)
+[![Buy me a Transistor](https://raw.githubusercontent.com/ugo-silato/.github/main/buy-me-a-transistor.svg)](https://ko-fi.com/ugosilato)
 
 > Independent project, not affiliated with or endorsed by the KiCad project.
 > **Beta (0.9.x)**: it works on the boards it was tested on, but you may meet cases it does not handle yet.
@@ -123,7 +123,7 @@ Released under the **GNU General Public License v3.0** (see `LICENSE`).
 The plugin is free and complete. If it saves you time, you can support its
 development:
 
-[![Buy me a Transistor](datasheet_autorouter/help/donate_small.png)](https://ko-fi.com/ugosilato)
+[![Buy me a Transistor](https://raw.githubusercontent.com/ugo-silato/.github/main/buy-me-a-transistor.svg)](https://ko-fi.com/ugosilato)
 
 Bug reports and boards it gets wrong are very welcome: open an *Issue* and, if you
 can, attach the board (or a cut-down copy) and the HTML report from
