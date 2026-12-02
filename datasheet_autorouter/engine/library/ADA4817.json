@@ -1,0 +1,254 @@
+{
+  "schema_version": "0.2",
+  "component": "ADA4817-1 (8-lead LFCSP)",
+  "documents": {
+    "DS": "ADA4817-1/ADA4817-2 data sheet, Rev. I"
+  },
+  "constraints": [
+    {
+      "id": "ADA4817-001",
+      "phase": "placement_check",
+      "nets_pins": [
+        "+VS (pin 8)",
+        "-VS (pin 5)",
+        "0.1 uF ceramic capacitor"
+      ],
+      "category": "decoupling",
+      "description": "Place a 0.1 uF ceramic capacitor from each supply pin to ground, on the same side of the board as the amplifier and as close as possible to it.",
+      "value": {
+        "max_distance_smallest_cap_mm": 3
+      },
+      "origin": "interpreted",
+      "confidence": "medium",
+      "source": "DS p.22",
+      "source_text": "place the smallest value and sized component on the same side of the board as the amplifier, and as close as possible to the amplifier",
+      "notes": "'As close as possible' turned into 3 mm (pin centre to capacitor pad). Warning only."
+    },
+    {
+      "id": "ADA4817-002",
+      "phase": "placement_check",
+      "nets_pins": [
+        "+VS (pin 8)",
+        "-VS (pin 5)",
+        "10 uF capacitor"
+      ],
+      "category": "decoupling",
+      "description": "Place a 10 uF capacitor in parallel with the 0.1 uF on each supply, next in line after the small one.",
+      "value": {
+        "max_distance_largest_cap_mm": 10
+      },
+      "origin": "interpreted",
+      "confidence": "low",
+      "source": "DS p.22",
+      "source_text": "Place a 10 uF electrolytic capacitor in parallel with the 0.1 uF.",
+      "notes": "No distance in the datasheet; 10 mm is our reading of 'repeat this process for the next largest value'."
+    },
+    {
+      "id": "ADA4817-003",
+      "phase": "routing_rule",
+      "nets_pins": [
+        "+VS (pin 8)",
+        "-VS (pin 5)"
+      ],
+      "category": "via",
+      "description": "Minimize vias in the direct path from the bypass capacitors to the supply pins; if vias are needed use several large ones.",
+      "value": {
+        "max_vias": 0,
+        "scope": "capacitor_to_pin"
+      },
+      "origin": "interpreted",
+      "confidence": "medium",
+      "source": "DS p.22",
+      "source_text": "Minimize the use of vias in the direct path to the amplifier power supply pins because vias can introduce parasitic inductance",
+      "notes": "'Minimize' turned into 0 vias between the capacitor and the pin; the rest of the supply net is free. Warning only."
+    },
+    {
+      "id": "ADA4817-004",
+      "phase": "routing_rule",
+      "nets_pins": [
+        "+VS (pin 8)",
+        "-VS (pin 5)"
+      ],
+      "category": "width",
+      "description": "Keep the trace from the bypass capacitors to the supply pins short and wide to reduce inductance.",
+      "value": {
+        "min_width_mm": 0.4
+      },
+      "origin": "interpreted",
+      "confidence": "medium",
+      "source": "DS p.22",
+      "source_text": "Minimizing the trace length and widening the trace from the capacitors to the amplifier reduces the trace inductance.",
+      "notes": "No number in the datasheet; 0.4 mm chosen (neck-down allowed on the 0.25 mm pad)."
+    },
+    {
+      "id": "ADA4817-005",
+      "phase": "routing_rule",
+      "nets_pins": [
+        "FB (pin 2)",
+        "-IN (pin 3)"
+      ],
+      "category": "length",
+      "description": "Unity-gain use: connect the feedback pin to the inverting input with a short, wide trace.",
+      "value": null,
+      "origin": "explicit",
+      "confidence": "high",
+      "source": "DS p.22",
+      "source_text": "place a short but wide trace between the dedicated feedback pins and the inverting input",
+      "notes": "Applies only when FB and -IN are the same net (unity gain)."
+    },
+    {
+      "id": "ADA4817-006",
+      "phase": "review_only",
+      "nets_pins": [
+        "-IN (pin 3)",
+        "+IN (pin 4)",
+        "OUT (pin 7)",
+        "all pins"
+      ],
+      "category": "plane_cutout",
+      "description": "Remove ground and power planes under the input and output pins (under all pins, on all layers) to avoid parasitic capacitance.",
+      "value": null,
+      "origin": "explicit",
+      "confidence": "high",
+      "source": "DS p.22, DS p.23",
+      "source_text": "Do not use ground and power planes under any of the pins.",
+      "notes": "Needs a zone cut-out under the package pins on every plane layer; not done by the router yet."
+    },
+    {
+      "id": "ADA4817-007",
+      "phase": "placement_check",
+      "nets_pins": [
+        "-IN (pin 3)",
+        "+IN (pin 4)",
+        "input passive components"
+      ],
+      "category": "placement",
+      "description": "Place the passive components connected to the input pins as close as possible to the inputs.",
+      "value": {
+        "max_distance_mm": 3
+      },
+      "origin": "interpreted",
+      "confidence": "medium",
+      "source": "DS p.23",
+      "source_text": "place the external passive components connected to the input pins as close as possible to the inputs",
+      "notes": "'As close as possible' turned into 3 mm. Warning only."
+    },
+    {
+      "id": "ADA4817-008",
+      "phase": "routing_rule",
+      "nets_pins": [
+        "-IN (pin 3)",
+        "+IN (pin 4)"
+      ],
+      "category": "via",
+      "description": "Keep parasitic capacitance on the input nets to a minimum: route them on one layer, without vias.",
+      "value": {
+        "max_vias": 0
+      },
+      "origin": "interpreted",
+      "confidence": "low",
+      "source": "DS p.23",
+      "source_text": "high speed amplifiers can be sensitive to parasitic capacitance between the inputs and ground",
+      "notes": "The datasheet does not mention vias on the inputs; this is our reading of 'minimize parasitic capacitance'. Warning only."
+    },
+    {
+      "id": "ADA4817-009",
+      "phase": "routing_rule",
+      "nets_pins": [
+        "-IN (pin 3)",
+        "+IN (pin 4)"
+      ],
+      "category": "clearance",
+      "description": "Keep at least 7 mils between the two input traces.",
+      "value": {
+        "min_spacing_mm": 0.178
+      },
+      "origin": "explicit",
+      "confidence": "high",
+      "source": "DS p.23",
+      "source_text": "A minimum of 7 mils between the two inputs is recommended.",
+      "notes": ""
+    },
+    {
+      "id": "ADA4817-010",
+      "phase": "routing_rule",
+      "nets_pins": [
+        "OUT (pin 7)",
+        "-IN (pin 3)",
+        "+IN (pin 4)"
+      ],
+      "category": "isolation",
+      "description": "Do not run output traces parallel to the input traces.",
+      "value": null,
+      "origin": "explicit",
+      "confidence": "high",
+      "source": "DS p.23",
+      "source_text": "ensure that the output signal traces are not parallel with the inputs",
+      "notes": "Not enforced by the router yet."
+    },
+    {
+      "id": "ADA4817-011",
+      "phase": "review_only",
+      "nets_pins": [
+        "EPAD"
+      ],
+      "category": "schematic",
+      "description": "The exposed pad floats internally: connect it to the ground plane or to the negative supply plane, or leave it floating if heat is not an issue.",
+      "value": null,
+      "origin": "explicit",
+      "confidence": "high",
+      "source": "DS p.8, DS p.22",
+      "source_text": "It can be connected to the ground plane or to the negative power supply plane.",
+      "notes": ""
+    },
+    {
+      "id": "ADA4817-012",
+      "phase": "review_only",
+      "nets_pins": [
+        "PD (pin 1)"
+      ],
+      "category": "schematic",
+      "description": "Do not leave the power-down pin floating; tie it to the positive supply for normal operation.",
+      "value": null,
+      "origin": "explicit",
+      "confidence": "high",
+      "source": "DS p.8, DS p.20",
+      "source_text": "Power-Down. Do not leave floating.",
+      "notes": ""
+    },
+    {
+      "id": "ADA4817-013",
+      "phase": "review_only",
+      "nets_pins": [
+        "-IN (pin 3)",
+        "+IN (pin 4)"
+      ],
+      "category": "guard_ring",
+      "description": "For low leakage, surround the inputs and input leads with a guard ring driven to the same potential as the inputs, on all layers.",
+      "value": null,
+      "origin": "explicit",
+      "confidence": "medium",
+      "source": "DS p.23",
+      "source_text": "put a guard ring (shield) around the inputs and input leads that are driven to the same voltage potential as the inputs",
+      "notes": "Only matters for very high impedance sources."
+    },
+    {
+      "id": "ADA4817-014",
+      "phase": "review_only",
+      "nets_pins": [
+        "+VS (pin 8)",
+        "-VS (pin 5)",
+        "bypass capacitor ground returns",
+        "load"
+      ],
+      "category": "return_path",
+      "description": "Return the bypass capacitor grounds close to the amplifier load, at short and equal distances from it.",
+      "value": null,
+      "origin": "explicit",
+      "confidence": "medium",
+      "source": "DS p.22",
+      "source_text": "Keeping the distance of the capacitors short, but equal from the load, is optimal for performance.",
+      "notes": ""
+    }
+  ]
+}

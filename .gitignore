@@ -1,0 +1,24 @@
+# Python caches
+__pycache__/
+*.pyc
+
+# files the plugin writes at run time (local settings, logs, installed packages)
+datasheet_autorouter/settings.json
+datasheet_autorouter/_deps/
+datasheet_autorouter/*_log.txt
+datasheet_autorouter/load_error.txt
+datasheet_autorouter/last_error.txt
+
+# work folder the router creates next to a board
+autorouter_work/
+
+# KiCad backups and local files
+*-backups/
+*.kicad_prl
+fp-info-cache
+\#auto_saved_files#
+_autosave-*
+
+# never commit keys or datasheet PDFs
+.env
+*.pdf

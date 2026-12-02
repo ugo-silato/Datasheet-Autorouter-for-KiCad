@@ -1,0 +1,888 @@
+{
+ "schema_version": "0.2",
+ "component": "LC76G",
+ "constraints": [
+  {
+   "id": "LC76G-001",
+   "phase": "routing_rule",
+   "nets_pins": [
+    "RF_IN (pin 11)",
+    "RF trace from antenna feed to RF_IN"
+   ],
+   "category": "impedance",
+   "description": "The RF trace from the antenna feed to RF_IN must have a controlled 50 ohm characteristic impedance.",
+   "value": {
+    "impedance_ohm": 50
+   },
+   "origin": "explicit",
+   "confidence": "high",
+   "source": "RD p.17, RD p.12, HD p.23, HD p.40",
+   "source_text": "The characteristic impedance of the RF signal line(s) is kept at 50 Ω",
+   "notes": "Trace width and gap depend on the stackup. A grounded coplanar waveguide (CPWG) referenced to a solid GND layer is typical."
+  },
+  {
+   "id": "LC76G-002",
+   "phase": "routing_rule",
+   "nets_pins": [
+    "RF_IN (pin 11)",
+    "RF trace from antenna feed to RF_IN"
+   ],
+   "category": "via",
+   "description": "Do not put any vias in the RF signal path. Route the whole RF chain on one layer.",
+   "value": {
+    "max_vias": 0
+   },
+   "origin": "explicit",
+   "confidence": "high",
+   "source": "RD p.17",
+   "source_text": "Ensure that there are no vias in the RF signal path.",
+   "notes": "This covers the antenna feed, TVS, pi network, SAW filter and RF_IN pad. It does not cover GND stitching vias next to the trace."
+  },
+  {
+   "id": "LC76G-003",
+   "phase": "routing_rule",
+   "nets_pins": [
+    "RF_IN (pin 11)",
+    "RF trace",
+    "GND"
+   ],
+   "category": "ground",
+   "description": "Surround the RF path with ground: coplanar ground pour on both sides, stitched to the reference GND plane.",
+   "value": {
+    "max_stitching_via_pitch_mm": 3
+   },
+   "origin": "interpreted",
+   "confidence": "medium",
+   "source": "RD p.17",
+   "source_text": "Ensure that RF signal path is surrounded by ground.",
+   "notes": "The ground surround is required explicitly. The 3 mm stitching-via pitch is my own value: well below lambda/20 at 1575 MHz in FR4 (about 5 mm), and easy to meet."
+  },
+  {
+   "id": "LC76G-004",
+   "phase": "routing_rule",
+   "nets_pins": [
+    "RF_IN (pin 11)",
+    "RF trace"
+   ],
+   "category": "impedance",
+   "description": "Keep the RF trace straight and smooth with consistent geometry: no bumps or stubs, curved bends instead of sharp corners, and component pads blended into the trace.",
+   "value": null,
+   "origin": "explicit",
+   "confidence": "high",
+   "source": "RD p.17",
+   "source_text": "the RF trace is as short and straight as possible, with smooth lines (without bumps, with consistent geometry",
+   "notes": "The same checklist item also says 'with curved rather than sharp angles'. Use arcs or mitred bends, never 90-degree corners. Match pad widths to the trace width where possible."
+  },
+  {
+   "id": "LC76G-005",
+   "phase": "placement_check",
+   "nets_pins": [
+    "RF_IN (pin 11)",
+    "Antenna feed (J502)"
+   ],
+   "category": "length",
+   "description": "Keep the total RF trace from the antenna feed through the TVS, pi network and optional SAW filter to RF_IN as short as possible.",
+   "value": {
+    "max_length_mm": 20
+   },
+   "origin": "interpreted",
+   "confidence": "low",
+   "source": "HD p.40, RD p.12",
+   "source_text": "trace length should be kept as short as possible.",
+   "notes": "The document gives no number. 20 mm is a warning threshold: a 0402 TVS, a 3-part pi network, a SAW filter with bypass pads, and the 3 mm module keep-out all fit in about 10-15 mm. Placement decides this length."
+  },
+  {
+   "id": "LC76G-006",
+   "phase": "placement_check",
+   "nets_pins": [
+    "RF_IN",
+    "RF trace",
+    "Passive antenna",
+    "MCU",
+    "Crystals",
+    "Other RF antennas"
+   ],
+   "category": "isolation",
+   "description": "Keep the RF line and the GNSS antenna away from noise sources such as MCUs, crystals and other RF antennas.",
+   "value": {
+    "min_distance_mm": 5
+   },
+   "origin": "interpreted",
+   "confidence": "low",
+   "source": "RD p.17",
+   "source_text": "RF signal line(s) and GNSS antenna are kept away from noise sources such as MCU(s), crystal(s) and other RF antenna(s).",
+   "notes": "This is only a minimum warning value for the RF trace to MCU or crystal footprints. Spacing from other radiating antennas (cellular, Wi-Fi, BT) usually needs much more, so check it separately against the antenna application note."
+  },
+  {
+   "id": "LC76G-007",
+   "phase": "placement_check",
+   "nets_pins": [
+    "R509 (series 0R)",
+    "C506 (shunt, NM)",
+    "C507 (shunt, NM)",
+    "Antenna feed"
+   ],
+   "category": "placement",
+   "description": "Place the pi matching network (series 0 ohm resistor and two unmounted shunt capacitors) near the antenna.",
+   "value": {
+    "max_distance_mm": 5
+   },
+   "origin": "interpreted",
+   "confidence": "medium",
+   "source": "HD p.40, RD p.12",
+   "source_text": "They should be placed near the antenna in the actual layout.",
+   "notes": "The distance runs from the antenna feed pad or connector to the nearest pi-network pad. 5 mm is my own value and is easy with 0402 parts. Default fit: series 0 ohm, both shunt capacitors not mounted."
+  },
+  {
+   "id": "LC76G-008",
+   "phase": "placement_check",
+   "nets_pins": [
+    "D502 (TVS)",
+    "Antenna feed",
+    "RF trace"
+   ],
+   "category": "placement",
+   "description": "Place the RF ESD/TVS diode at the antenna feed node, before the pi network.",
+   "value": {
+    "max_distance_mm": 5
+   },
+   "origin": "interpreted",
+   "confidence": "low",
+   "source": "HD p.40, RD p.12",
+   "source_text": "D1 is an electrostatic discharge (ESD) protection device to protect the RF signal input from the potential damage caused by ESD.",
+   "notes": "The position comes from the topology of HD Figure 17 and RD Sheet 5, where the TVS sits on the antenna node. The text gives no distance; 5 mm is my own value."
+  },
+  {
+   "id": "LC76G-009",
+   "phase": "review_only",
+   "nets_pins": [
+    "D502 (TVS on RF line)"
+   ],
+   "category": "component_spec",
+   "description": "The ESD device on the RF line must have a junction capacitance of 0.6 pF or less. A transient voltage suppressor is recommended.",
+   "value": {
+    "max_junction_capacitance_pf": 0.6
+   },
+   "origin": "explicit",
+   "confidence": "high",
+   "source": "HD p.40, RD p.14",
+   "source_text": "The junction capacitance of D1 cannot be more than 0.6 pF and a transient voltage suppressor is recommended.",
+   "notes": ""
+  },
+  {
+   "id": "LC76G-010",
+   "phase": "review_only",
+   "nets_pins": [
+    "RF_IN",
+    "R509",
+    "C506",
+    "C507"
+   ],
+   "category": "schematic",
+   "description": "Include a pi matching circuit (series 0 ohm, two unmounted shunt capacitors) in the RF path.",
+   "value": null,
+   "origin": "explicit",
+   "confidence": "high",
+   "source": "RD p.14, HD p.40",
+   "source_text": "π matching circuit must be added for impedance modification.",
+   "notes": ""
+  },
+  {
+   "id": "LC76G-011",
+   "phase": "placement_check",
+   "nets_pins": [
+    "U502 (SAW filter)",
+    "RF_IN (pin 11)"
+   ],
+   "category": "placement",
+   "description": "If the optional SAW filter circuit is fitted, place it close to the RF_IN pin.",
+   "value": {
+    "max_distance_mm": 6
+   },
+   "origin": "interpreted",
+   "confidence": "medium",
+   "source": "HD p.39, RD p.12",
+   "source_text": "In the actual layout, the circuit should be placed close to RF_IN pin.",
+   "notes": "The distance runs from the RF_IN pad to the SAW output pad. 6 mm is my own value and leaves room for the 3 mm component keep-out around the module (LC76G-046) plus the shared bypass pads."
+  },
+  {
+   "id": "LC76G-012",
+   "phase": "review_only",
+   "nets_pins": [
+    "U502 (SAW filter)",
+    "RF_IN"
+   ],
+   "category": "component_spec",
+   "description": "Add a SAW filter circuit in complex electromagnetic environments. Recommended parts are Murata SAFFB1G56AC0F7F or RF360 B39162B2618P810.",
+   "value": null,
+   "origin": "explicit",
+   "confidence": "high",
+   "source": "HD p.39, RD p.14, RD p.12",
+   "source_text": "It is recommended to use SAFFB1G56AC0F7F from Murata or B39162B2618P810 from RF360 in the SAW filter circuit.",
+   "notes": "RD p14 says: 'In a complex electromagnetic environment, a SAW filter circuit must be added'. Whether to fit it depends on the use case."
+  },
+  {
+   "id": "LC76G-013",
+   "phase": "placement_check",
+   "nets_pins": [
+    "R510",
+    "R512",
+    "R511",
+    "R513",
+    "U502",
+    "L504",
+    "L505"
+   ],
+   "category": "placement",
+   "description": "Lay out the SAW bypass and insertion network with shared pads: R510/R512 share a pad and R511/R513 share a pad. This avoids stubs whichever option is fitted.",
+   "value": null,
+   "origin": "explicit",
+   "confidence": "high",
+   "source": "RD p.12",
+   "source_text": "The resistors R510 and R512 need to share a pad, and R511 and R513 need to share a pad.",
+   "notes": "Default fit: R510/R511 = 0 ohm (bypass), and R512/R513/L504/L505 not mounted. See the 'PCB Placement Design' drawing on RD Sheet 5."
+  },
+  {
+   "id": "LC76G-014",
+   "phase": "review_only",
+   "nets_pins": [
+    "RF_IN"
+   ],
+   "category": "component_spec",
+   "description": "The maximum input power at RF_IN is 0 dBm (absolute maximum rating).",
+   "value": {
+    "max_input_power_dbm": 0
+   },
+   "origin": "explicit",
+   "confidence": "high",
+   "source": "HD p.42",
+   "source_text": "Input Power at RF_IN - 0 dBm",
+   "notes": "This applies to all variants (Tables 10 and 11)."
+  },
+  {
+   "id": "LC76G-015",
+   "phase": "review_only",
+   "nets_pins": [
+    "Passive antenna (J502)"
+   ],
+   "category": "component_spec",
+   "description": "Passive antenna requirements: 1559-1606 MHz, RHCP, VSWR below 2 (typical), gain above 0 dBi.",
+   "value": {
+    "min_frequency_mhz": 1559,
+    "max_frequency_mhz": 1606,
+    "max_vswr": 2,
+    "min_gain_dbi": 0
+   },
+   "origin": "explicit",
+   "confidence": "high",
+   "source": "HD p.38",
+   "source_text": "Frequency Range: 1559–1606 MHz Polarization: RHCP VSWR: < 2 (Typ.) Passive Antenna Gain: > 0 dBi",
+   "notes": ""
+  },
+  {
+   "id": "LC76G-016",
+   "phase": "placement_check",
+   "nets_pins": [
+    "VCC (pin 8)",
+    "C401 10 μF",
+    "C402 100 nF",
+    "C403 33 pF"
+   ],
+   "category": "decoupling",
+   "description": "Place the VCC decoupling capacitors (10 μF, 100 nF, 33 pF) near the VCC pin in descending order of value, with the smallest (33 pF) closest to the pin.",
+   "value": {
+    "max_distance_smallest_cap_mm": 4,
+    "max_distance_largest_cap_mm": 8
+   },
+   "origin": "interpreted",
+   "confidence": "medium",
+   "source": "HD p.26, RD p.16, RD p.11",
+   "source_text": "The lowest value capacitor should be the closest to module pins.",
+   "notes": "The order is explicit; RD p16 says 'placed near the power supply pin in descending order of capacitance'. The distances are my own values, measured pad to pad along the trace. They allow for the recommended 3 mm keep-out around the module (LC76G-046), which conflicts with 'near'. The user decides which takes priority."
+  },
+  {
+   "id": "LC76G-017",
+   "phase": "placement_check",
+   "nets_pins": [
+    "V_BCKP (pin 6)",
+    "C404 4.7 μF",
+    "C405 100 nF",
+    "C406 33 pF"
+   ],
+   "category": "decoupling",
+   "description": "Place the V_BCKP decoupling capacitors (4.7 μF, 100 nF, 33 pF) near the V_BCKP pin in descending order of value, with the smallest closest to the pin.",
+   "value": {
+    "max_distance_smallest_cap_mm": 4,
+    "max_distance_largest_cap_mm": 8
+   },
+   "origin": "interpreted",
+   "confidence": "medium",
+   "source": "HD p.27, RD p.16, RD p.11",
+   "source_text": "It is recommended to place a TVS and a combination of a 4.7 μF, a 100 nF and a 33 pF decoupling capacitor near the V_BCKP pin.",
+   "notes": "The descending order comes from RD p16. The distances are my own values and allow for the 3 mm module keep-out (LC76G-046)."
+  },
+  {
+   "id": "LC76G-018",
+   "phase": "review_only",
+   "nets_pins": [
+    "VCC",
+    "V_BCKP",
+    "C401-C406"
+   ],
+   "category": "schematic",
+   "description": "Fit a TVS plus 10 μF/100 nF/33 pF decoupling on VCC and a TVS plus 4.7 μF/100 nF/33 pF on V_BCKP.",
+   "value": {
+    "vcc_bulk_cap_uf": 10,
+    "v_bckp_bulk_cap_uf": 4.7,
+    "mid_cap_nf": 100,
+    "hf_cap_pf": 33
+   },
+   "origin": "explicit",
+   "confidence": "high",
+   "source": "RD p.13, HD p.26, HD p.27",
+   "source_text": "It is recommended to place a TVS, and a combination of a 10 μF, a 100 nF and a 33 pF decoupling capacitor near the VCC pin.",
+   "notes": ""
+  },
+  {
+   "id": "LC76G-019",
+   "phase": "placement_check",
+   "nets_pins": [
+    "VCC",
+    "V_BCKP",
+    "D401 (TVS VCC)",
+    "D402 (TVS V_BCKP)"
+   ],
+   "category": "placement",
+   "description": "Place the surge/ESD TVS near the VCC and V_BCKP pins. Supply current must reach the TVS first, then the decoupling capacitors, then the module pin.",
+   "value": null,
+   "origin": "explicit",
+   "confidence": "high",
+   "source": "RD p.16, RD p.11",
+   "source_text": "The power supply first passes through the TVS, and then through the subsequent components.",
+   "notes": "RD p11 note 5: 'D401 and D402 are surge and ESD protection components, which are recommended to be placed near the VCC and V_BCKP respectively.'"
+  },
+  {
+   "id": "LC76G-020",
+   "phase": "routing_rule",
+   "nets_pins": [
+    "GND",
+    "C401-C406 ground terminals"
+   ],
+   "category": "via",
+   "description": "Place at least one GND via near the grounded end of each VCC and V_BCKP decoupling capacitor, and more if needed.",
+   "value": {
+    "min_gnd_vias_per_cap": 1
+   },
+   "origin": "explicit",
+   "confidence": "high",
+   "source": "RD p.16",
+   "source_text": "At least one GND via must be placed near the grounded end of the capacitor.",
+   "notes": ""
+  },
+  {
+   "id": "LC76G-021",
+   "phase": "routing_rule",
+   "nets_pins": [
+    "VCC"
+   ],
+   "category": "width",
+   "description": "Make the VCC supply trace wide enough, and wider the longer it is.",
+   "value": {
+    "min_width_mm": 0.3
+   },
+   "origin": "interpreted",
+   "confidence": "medium",
+   "source": "RD p.17, HD p.46",
+   "source_text": "Ensure the power supply routing width is sufficient. The longer the routing, the wider it should be.",
+   "notes": "Peak VCC current is 58 mA (AB), 24 mA (PA) or 36 mA (PB). 0.3 mm keeps the IR drop and inductance low for short runs; widen it, or use a pour, for long runs. V_BCKP draws at most about 130 μA and has no width requirement (removed in RD v1.2)."
+  },
+  {
+   "id": "LC76G-022",
+   "phase": "routing_rule",
+   "nets_pins": [
+    "VCC",
+    "V_BCKP",
+    "RF_IN",
+    "Clock/USB/MIPI/other sensitive nets"
+   ],
+   "category": "isolation",
+   "description": "Keep VCC and V_BCKP power routing separated from sensitive signals (clock, USB, MIPI, RF).",
+   "value": null,
+   "origin": "explicit",
+   "confidence": "high",
+   "source": "RD p.16, RD p.17",
+   "source_text": "The power routing and sensitive signal routings (with Clock, USB, MIPI, RF, etc.) must be isolated.",
+   "notes": "No clearance value is given. Use a ground trace or pour between them, or put them on separate layers."
+  },
+  {
+   "id": "LC76G-023",
+   "phase": "review_only",
+   "nets_pins": [
+    "VCC"
+   ],
+   "category": "component_spec",
+   "description": "Supply VCC from an LDO with high PSRR. A switching DC-DC converter is not recommended.",
+   "value": null,
+   "origin": "explicit",
+   "confidence": "high",
+   "source": "HD p.26",
+   "source_text": "An LDO with a high PSRR should be chosen for optimum performance.",
+   "notes": "HD p26 also says: 'It is not recommended to use a switching DC-DC converter.'"
+  },
+  {
+   "id": "LC76G-024",
+   "phase": "review_only",
+   "nets_pins": [
+    "VCC",
+    "V_BCKP"
+   ],
+   "category": "schematic",
+   "description": "Let the MCU control VCC (and V_BCKP) so it can save power or restart the module if it hangs.",
+   "value": null,
+   "origin": "explicit",
+   "confidence": "high",
+   "source": "HD p.26, HD p.28, RD p.9, RD p.13",
+   "source_text": "Ensure the module VCC is controlled by MCU to save power, or restart the module when it enters an abnormal state.",
+   "notes": "The reference design uses a PMOS + NPN switch with an R/C soft start (R203/C201)."
+  },
+  {
+   "id": "LC76G-025",
+   "phase": "review_only",
+   "nets_pins": [
+    "VCC",
+    "V_BCKP"
+   ],
+   "category": "schematic",
+   "description": "Power-up sequence: V_BCKP must come up at the same time as VCC or before it. Rise time under 50 ms, no overshoot or dips, ripple under 50 mV.",
+   "value": {
+    "max_rise_time_ms": 50,
+    "max_ripple_mv": 50
+   },
+   "origin": "explicit",
+   "confidence": "high",
+   "source": "HD p.30, HD p.31",
+   "source_text": "the V_BCKP must be powered simultaneously with the VCC or before it.",
+   "notes": "HD p30: 'The recommended ripple is < 50 mV.' Power-down should also fall in under 50 ms."
+  },
+  {
+   "id": "LC76G-026",
+   "phase": "review_only",
+   "nets_pins": [
+    "VCC",
+    "V_BCKP"
+   ],
+   "category": "schematic",
+   "description": "If VCC or V_BCKP drops below its minimum, do a power-on restart: pull both below 100 mV for at least 1 s.",
+   "value": {
+    "max_off_voltage_mv": 100,
+    "min_off_time_s": 1
+   },
+   "origin": "explicit",
+   "confidence": "high",
+   "source": "HD p.31",
+   "source_text": "the system must initiate a power-on restart by lowering VCC and V_BCKP to less than 100 mV for at least 1 s.",
+   "notes": "A large VCC bulk capacitor must be able to discharge to this level. Check the discharge path."
+  },
+  {
+   "id": "LC76G-027",
+   "phase": "review_only",
+   "nets_pins": [
+    "V_BCKP (pin 6)",
+    "VCC"
+   ],
+   "category": "schematic",
+   "description": "V_BCKP must be powered for startup. Connect it to VCC if there is no separate backup supply. Keep it powered if hot or warm start is needed.",
+   "value": null,
+   "origin": "explicit",
+   "confidence": "high",
+   "source": "HD p.28, HD p.21, RD p.13",
+   "source_text": "Connect the V_BCKP pin to VCC when backup supply voltage is unavailable.",
+   "notes": ""
+  },
+  {
+   "id": "LC76G-028",
+   "phase": "review_only",
+   "nets_pins": [
+    "VCC",
+    "V_BCKP"
+   ],
+   "category": "component_spec",
+   "description": "Supply ranges and current capability. VCC: 2.55-3.6 V (AB/PA) or 1.75-1.98 V (PB). V_BCKP: 1.65-3.6 V. The VCC supply must deliver the peak current.",
+   "value": {
+    "vcc_min_v_ab_pa": 2.55,
+    "vcc_max_v_ab_pa": 3.6,
+    "vcc_min_v_pb": 1.75,
+    "vcc_max_v_pb": 1.98,
+    "v_bckp_min_v": 1.65,
+    "v_bckp_max_v": 3.6,
+    "vcc_peak_current_ma_ab": 58,
+    "vcc_peak_current_ma_pa": 24,
+    "vcc_peak_current_ma_pb": 36
+   },
+   "origin": "explicit",
+   "confidence": "high",
+   "source": "HD p.43, HD p.44, HD p.45, HD p.46",
+   "source_text": "Used to determine maximum current capability of power supply.",
+   "notes": "Absolute maximum VCC is 3.63 V (AB/PA) or 1.98 V (PB) (HD p42). The module has no internal over-voltage or reverse-voltage protection, so use protection diodes (HD p43)."
+  },
+  {
+   "id": "LC76G-029",
+   "phase": "routing_rule",
+   "nets_pins": [
+    "GND (pins 1, 10, 12, 28)"
+   ],
+   "category": "ground",
+   "description": "Connect all module GND pads to a large, solid ground plane that fully covers them.",
+   "value": null,
+   "origin": "explicit",
+   "confidence": "high",
+   "source": "RD p.16, RD p.17, RD p.18, HD p.23",
+   "source_text": "Module GND pads must be completely covered by the ground plane.",
+   "notes": "HD p23: 'Ensure a good GND connection to all module GND pins, preferably with a large ground plane.'"
+  },
+  {
+   "id": "LC76G-030",
+   "phase": "routing_rule",
+   "nets_pins": [
+    "GND"
+   ],
+   "category": "ground",
+   "description": "The ground layer must have no isolated copper islands.",
+   "value": null,
+   "origin": "explicit",
+   "confidence": "high",
+   "source": "RD p.16",
+   "source_text": "Confirm that there are no isolated shapes in the ground layer.",
+   "notes": "Remove or stitch any floating GND pour fragments."
+  },
+  {
+   "id": "LC76G-031",
+   "phase": "routing_rule",
+   "nets_pins": [
+    "TXD",
+    "RXD",
+    "1PPS",
+    "RESET_N",
+    "I2C_SDA",
+    "I2C_SCL",
+    "SPI_CS",
+    "SPI_CLK",
+    "SPI_MISO",
+    "SPI_MOSI",
+    "GEOFENCE",
+    "JAM_IND",
+    "3D_FIX",
+    "D_SEL"
+   ],
+   "category": "ground",
+   "description": "Surround the digital and control signal traces with ground (guard ground or GND pour on both sides).",
+   "value": null,
+   "origin": "explicit",
+   "confidence": "high",
+   "source": "RD p.16, RD p.17, RD p.18",
+   "source_text": "Surround the signal traces with ground.",
+   "notes": "This only applies to the nets that are used. ANT_ON is excluded because it is unused in the passive configuration."
+  },
+  {
+   "id": "LC76G-032",
+   "phase": "placement_check",
+   "nets_pins": [
+    "TXD",
+    "RXD",
+    "I2C_SDA",
+    "I2C_SCL",
+    "SPI_CS",
+    "SPI_CLK",
+    "SPI_MISO",
+    "SPI_MOSI"
+   ],
+   "category": "length",
+   "description": "Keep communication-interface traces short and away from interference sources.",
+   "value": null,
+   "origin": "explicit",
+   "confidence": "high",
+   "source": "RD p.16, RD p.17, RD p.18",
+   "source_text": "Keep the routing short and stay away from interference.",
+   "notes": "No length limit is given. The lengths depend on where the MCU, level shifter and 0 ohm resistors are placed."
+  },
+  {
+   "id": "LC76G-033",
+   "phase": "routing_rule",
+   "nets_pins": [
+    "1PPS",
+    "RESET_N",
+    "GEOFENCE",
+    "JAM_IND",
+    "3D_FIX"
+   ],
+   "category": "isolation",
+   "description": "Do not route these signals near strong interference sources.",
+   "value": null,
+   "origin": "explicit",
+   "confidence": "high",
+   "source": "RD p.16, RD p.17, RD p.18",
+   "source_text": "Avoid routing near strong interference.",
+   "notes": "No clearance value is given."
+  },
+  {
+   "id": "LC76G-034",
+   "phase": "routing_rule",
+   "nets_pins": [
+    "1PPS (pin 4)"
+   ],
+   "category": "via",
+   "description": "Keep the 1PPS trace as short as possible with few vias, to limit parasitic capacitance and inductance.",
+   "value": {
+    "max_vias": 2
+   },
+   "origin": "interpreted",
+   "confidence": "medium",
+   "source": "RD p.16",
+   "source_text": "Keep the routing as short as possible and keep fewer vias to avoid parasitic capacitance and inductance.",
+   "notes": "'Fewer vias' has no number. Two vias allows one layer change and back."
+  },
+  {
+   "id": "LC76G-035",
+   "phase": "placement_check",
+   "nets_pins": [
+    "D_SEL (pin 24)",
+    "R406 (10 kΩ to VCC, NM by default)"
+   ],
+   "category": "placement",
+   "description": "Place the D_SEL pull-up resistor footprint (10 kohm to VCC, not mounted by default) close to the D_SEL pin.",
+   "value": {
+    "max_distance_mm": 5
+   },
+   "origin": "interpreted",
+   "confidence": "medium",
+   "source": "RD p.18",
+   "source_text": "Place the pull-up resistor close to the pin.",
+   "notes": "5 mm is my own value and allows for the 3 mm module keep-out (LC76G-046)."
+  },
+  {
+   "id": "LC76G-036",
+   "phase": "review_only",
+   "nets_pins": [
+    "D_SEL (pin 24)",
+    "VCC"
+   ],
+   "category": "schematic",
+   "description": "Provide a 10 kohm pull-up footprint from D_SEL to VCC, not mounted by default. D_SEL low selects UART for firmware upgrade; high selects SPI.",
+   "value": {
+    "pullup_resistance_kohm": 10
+   },
+   "origin": "explicit",
+   "confidence": "high",
+   "source": "RD p.15, HD p.32, RD p.8",
+   "source_text": "Connect a 10 kΩ resistor in series to VCC. The resistor is not mounted by default.",
+   "notes": ""
+  },
+  {
+   "id": "LC76G-037",
+   "phase": "review_only",
+   "nets_pins": [
+    "RESET_N (pin 9)"
+   ],
+   "category": "schematic",
+   "description": "Connect RESET_N to an MCU GPIO through a 0 ohm resistor. No external pull-up is allowed (it is pulled up internally to 1.8 V). Reset needs at least 100 ms low.",
+   "value": {
+    "min_reset_low_time_ms": 100
+   },
+   "origin": "explicit",
+   "confidence": "high",
+   "source": "HD p.36, HD p.37, RD p.13, RD p.11",
+   "source_text": "the RESET_N pin is pulled up internally to 1.8 V with a 10 kΩ resistor, thus no external pull-up circuit is allowed for this pin.",
+   "notes": "HD p37: RESET_N must be connected to the MCU. VIH max is 3.6 V (AB/PA) or 2.1 V (PB)."
+  },
+  {
+   "id": "LC76G-038",
+   "phase": "review_only",
+   "nets_pins": [
+    "I2C_SDA (pin 16)",
+    "I2C_SCL (pin 17)",
+    "VCC"
+   ],
+   "category": "schematic",
+   "description": "Pull I2C_SDA and I2C_SCL up to VCC with 2.2 kohm each. Connect them to the MCU through 0 ohm resistors, or through a level shifter on LC76G (PB). Leave them unconnected if unused.",
+   "value": {
+    "pullup_resistance_kohm": 2.2
+   },
+   "origin": "explicit",
+   "confidence": "high",
+   "source": "RD p.14, HD p.34",
+   "source_text": "The pins need to be pulled up externally to VCC with a 2.2 kΩ resistor respectively.",
+   "notes": ""
+  },
+  {
+   "id": "LC76G-039",
+   "phase": "review_only",
+   "nets_pins": [
+    "GEOFENCE (pin 21)",
+    "3D_FIX (pin 23)"
+   ],
+   "category": "schematic",
+   "description": "Nothing external may pull GEOFENCE or 3D_FIX high within 50 ms after power-on or reset. Otherwise the module will not enter normal operating mode.",
+   "value": {
+    "no_pullup_window_ms": 50
+   },
+   "origin": "explicit",
+   "confidence": "high",
+   "source": "HD p.24, HD p.35",
+   "source_text": "it is necessary that GEOFENCE and 3D_FIX pins cannot be pulled up within 50 ms after the module is reset or powered on.",
+   "notes": "Avoid external pull-ups, and configure the MCU GPIOs as inputs without pull-up."
+  },
+  {
+   "id": "LC76G-040",
+   "phase": "review_only",
+   "nets_pins": [
+    "RESERVED (pins 5, 7, 15, 18, 19)"
+   ],
+   "category": "schematic",
+   "description": "Leave the RESERVED pins floating. No copper connection to power, GND or any other net.",
+   "value": null,
+   "origin": "explicit",
+   "confidence": "high",
+   "source": "HD p.24, RD p.13, RD p.14",
+   "source_text": "These pins must be left floating and cannot be connected to power or GND.",
+   "notes": "Copper check: no trace or pour may touch these pads, and the GND pour must keep clearance from them."
+  },
+  {
+   "id": "LC76G-041",
+   "phase": "review_only",
+   "nets_pins": [
+    "VDD_RF (pin 14)",
+    "ANT_ON (pin 13)",
+    "GEOFENCE",
+    "JAM_IND",
+    "1PPS",
+    "3D_FIX"
+   ],
+   "category": "schematic",
+   "description": "In the passive-antenna configuration, VDD_RF and ANT_ON are unused and stay unconnected. Leave any other unused output pins unconnected too.",
+   "value": null,
+   "origin": "explicit",
+   "confidence": "high",
+   "source": "HD p.23, HD p.24, RD p.15",
+   "source_text": "If unused, leave the pin N/C.",
+   "notes": "The VDD_RF routing rules (GND surround, no parallel runs) are skipped because VDD_RF is not used with a passive antenna."
+  },
+  {
+   "id": "LC76G-042",
+   "phase": "review_only",
+   "nets_pins": [
+    "TXD",
+    "RXD",
+    "SPI_*",
+    "I2C_*"
+   ],
+   "category": "schematic",
+   "description": "Use a level-shifting circuit when the MCU I/O voltage does not match the module I/O voltage, which follows VCC.",
+   "value": null,
+   "origin": "explicit",
+   "confidence": "high",
+   "source": "HD p.33, HD p.34, HD p.35, RD p.10, RD p.11",
+   "source_text": "If the I/O voltage of MCU is not matched with the module, a level-shifting circuit must be selected.",
+   "notes": "Typically needed for LC76G (PB) at 1.8 V I/O with a 3.3 V MCU. The TXS0102 option requires VCCA ≤ VCCB."
+  },
+  {
+   "id": "LC76G-043",
+   "phase": "review_only",
+   "nets_pins": [
+    "TXD",
+    "RXD",
+    "SPI_CS",
+    "SPI_CLK",
+    "SPI_MISO",
+    "SPI_MOSI",
+    "RESET_N"
+   ],
+   "category": "schematic",
+   "description": "Connect the UART, SPI and RESET_N lines to the MCU through 0 ohm series resistors, or a level shifter where needed.",
+   "value": null,
+   "origin": "explicit",
+   "confidence": "high",
+   "source": "RD p.13, RD p.14, RD p.15",
+   "source_text": "Connect to MCU through 0 Ω resistors or a level-shifting circuit. Reserve test points.",
+   "notes": "UART 0 ohm resistors R301/R302 are kept for checking the waveform during debug (RD p10)."
+  },
+  {
+   "id": "LC76G-044",
+   "phase": "review_only",
+   "nets_pins": [
+    "TXD",
+    "RXD",
+    "VCC",
+    "V_BCKP",
+    "RESET_N",
+    "SPI_*",
+    "I2C_*",
+    "GND"
+   ],
+   "category": "schematic",
+   "description": "Provide test points for debugging on TXD, RXD, VCC, V_BCKP, RESET_N, the SPI and I2C lines, and GND.",
+   "value": null,
+   "origin": "explicit",
+   "confidence": "high",
+   "source": "RD p.15, RD p.13, RD p.14, RD p.11",
+   "source_text": "All GND pins must be connected to ground and reserved a GND test point.",
+   "notes": "Test points on signal nets add small stubs. Keep them near the trace."
+  },
+  {
+   "id": "LC76G-045",
+   "phase": "placement_check",
+   "nets_pins": [
+    "LC76G module outline"
+   ],
+   "category": "keepout",
+   "description": "Keep at least 3 mm between the module and other components on the board, for solder quality and rework access.",
+   "value": {
+    "min_distance_mm": 3
+   },
+   "origin": "explicit",
+   "confidence": "high",
+   "source": "HD p.41",
+   "source_text": "Maintain at least 3 mm keepout between the module and other components on the motherboard to improve soldering quality and maintenance convenience.",
+   "notes": "This conflicts with 'near the pin' for decoupling, the D_SEL pull-up and the SAW filter. The proximity limits in LC76G-011, -016, -017 and -035 were set to allow for it. Report it as a warning; the user decides."
+  },
+  {
+   "id": "LC76G-046",
+   "phase": "review_only",
+   "nets_pins": [
+    "LC76G footprint (pins 1-28)"
+   ],
+   "category": "component_spec",
+   "description": "Recommended land pattern. Body 9.7 mm × 10.1 mm. 18 LCC pads about 1.8 mm × 0.8 mm, 8 × 1.1 mm pitch per side. 10 LGA pads 0.8 mm × 0.8 mm, 1.1 mm pitch.",
+   "value": {
+    "footprint_width_mm": 9.7,
+    "footprint_length_mm": 10.1,
+    "pad_pitch_mm": 1.1,
+    "lcc_pad_length_mm": 1.8,
+    "lcc_pad_width_mm": 0.8,
+    "lga_pad_size_mm": 0.8
+   },
+   "origin": "explicit",
+   "confidence": "medium",
+   "source": "HD p.41, HD p.47",
+   "source_text": "The figure below illustrates module footprint. These are recommendations, not specifications.",
+   "notes": "Dimensions are read from Figure 18. Module body tolerance is ±0.15 mm and coplanarity is ≤ 0.13 mm (HD p47). Stencil thickness is in the separate stencil-design document."
+  },
+  {
+   "id": "LC76G-047",
+   "phase": "review_only",
+   "nets_pins": [
+    "LC76G module"
+   ],
+   "category": "placement",
+   "description": "For double-sided assembly, put the module on the side reflowed last, so it sees only one reflow cycle. Peak reflow temperature 235-246 °C.",
+   "value": {
+    "max_reflow_cycles": 1,
+    "max_peak_temp_c": 246
+   },
+   "origin": "explicit",
+   "confidence": "high",
+   "source": "HD p.53, HD p.54",
+   "source_text": "it is recommended to mount the module only after reflow soldering the other side of the PCB.",
+   "notes": "MSL 3 (HD p52)."
+  }
+ ]
+}
