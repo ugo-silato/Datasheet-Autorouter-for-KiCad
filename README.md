@@ -3,7 +3,9 @@
 An autorouter plugin for **KiCad 10** that routes the board following the
 **layout rules written in the component datasheets**, not just geometry.
 
-[![Buy me a Transistor](https://raw.githubusercontent.com/ugo-silato/.github/main/buy-me-a-transistor.svg)](https://ko-fi.com/ugosilato)
+<p align="center">
+  <a href="https://ko-fi.com/ugosilato"><img src="https://raw.githubusercontent.com/ugo-silato/.github/main/buy-me-a-transistor.svg" alt="Buy me a Transistor"></a>
+</p>
 
 > Independent project, not affiliated with or endorsed by the KiCad project.
 > **Beta (0.9.x)**: it works on the boards it was tested on, but you may meet cases it does not handle yet.
